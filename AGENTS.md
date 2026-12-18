@@ -81,6 +81,12 @@
   The ongoing external shell
   audit remains separate. See [the deferred decision](docs/PLAN.md#2026-10-18--prompt-tuning-deferred).
 
+- Owner decision, 2026-12-18: use shared defaults for prompt improvements.
+  Preserve the owner's custom templates, overrides and disabled layers. Only
+  create a per-bot exception when the owner requests one. This change authorizes
+  the shared [compaction and recall guidance](docs/PROMPTS.md#shared-compaction-and-recall)
+  across providers. Unrelated prompt tuning remains frozen.
+
 ## Read before continuing
 
 Read `README.md` and `docs/OPERATIONS.md`. Consult `docs/PLAN.md` for the researched design, `docs/VERIFICATION.md` for actual test evidence, and `docs/API.md` / `docs/PLUGINS.md` for the control and extension contracts. Continue the existing implementation; do not replace it with a new scaffold or assume this is still a planning exercise.

@@ -4443,3 +4443,22 @@ passed in 48.81s; Ruff lint/format and git diff --check passed. Evidence:
 audit/2026-11-25/tool-validation-feedback/r4-focused.log. These offline results
 cover the new JSON/batch preservation cases and all prior B1/B2/shared-schema
 regressions; they do not certify live model behavior or the pending full gate.
+
+## 2026-12-18 — Shared compaction and recall guidance
+
+The focused prompt, transcript, compaction, context responsiveness and memory
+snapshot suites passed 160 tests. The new cases check both compaction formats
+with a mocked provider, inspect the retained summary and assembled recall
+request, and check a custom override and edited wrapper after reseeding.
+
+On the existing installation, the owner control API updated the three shared
+records, removed the two trial selections from each of the two trial bots and
+retired the two unreferenced trial templates. Readback matched the new seed text.
+Local rendering with the saved configuration and a synthetic summary resolved
+11 shared recall wrappers, five structured and four conversation compaction
+defaults, and two owner-selected compaction overrides. The remaining bot settings,
+profiles and other prompt records matched their pre-change values. The control
+window recorded five updates and two deletions with no cancellations. The
+running process remained on its startup build. No live compaction, model call
+or memory rewrite was requested for verification. Model behavior with the
+shared wording remains unmeasured.

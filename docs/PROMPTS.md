@@ -161,6 +161,24 @@ gradually replace existing summaries; it does not reset context or rewrite old
 notes. Compaction still receives no image pixels, and fresh image inputs still
 survive compaction within their current generation turn. See [VISION](VISION.md).
 
+### Shared compaction and recall
+
+Both compaction formats ask the model to apply confirmed corrections throughout
+the summary, keep any restrictions still in force, record who verified open work
+and when, and retain the practical lesson from a resolved mistake. An attempt,
+delivery and acceptance are distinct. The compactor still sees only its
+instructions, the previous summary and the selected conversation batch.
+
+When a retained summary is included in a reply request, its shared wrapper asks
+the bot to compare conflicting accounts by event time and use the latest verified
+evidence for the same item. A newer delivery receipt can settle an older pending
+status while acceptance remains unknown. The wrapper preserves the untrusted
+summary boundary. It adds no memory reads, tools or verification mechanism.
+
+The shared defaults use the existing template IDs. Explicit overrides and layer
+switches still take precedence. See the [prompt controls](OPERATIONS.md#prompt-controls-and-a-fresh-conversation)
+for existing installations.
+
 ### Placement reference
 
 | Layer | Source and conditions |
