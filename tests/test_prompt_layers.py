@@ -230,6 +230,62 @@ async def test_disabled_compaction_inputs_do_not_advance_checkpoint(
     assert kernel.store.context("ada", CHANNEL)["checkpoint"] == 0
 
 
+@pytest.mark.parametrize("transcript_format", ["structured", "conversation"])
+async def test_shared_compaction_and_recall_guidance(kernel, transcript_format):
+    import json
+    from support.provider import install_client
+    from support.runtime import completion
+
+    bot = configured(kernel, transcript_format=transcript_format)
+    ingest(kernel, content="A pending delivery", discord_id="old")
+    ingest(kernel, content="A later receipt")
+    profile = kernel.store.get("profiles", "balanced")
+    summary = "Receipt for literal {bot_name}. Acceptance unknown."
+    requests = []
+
+    def respond(request):
+        requests.append(json.loads(request.content))
+        return completion(summary)
+
+    await install_client(kernel, respond)
+    await kernel.engine.contexts.prepare(bot, profile, CHANNEL, "compact", [], force=True)
+    instruction = requests[0]["messages"][0]
+    assert instruction["role"] == "system"
+    assert "Apply confirmed corrections throughout" in instruction["content"]
+    assert "Distinguish attempts, confirmed delivery and acceptance" in instruction["content"]
+    assert "what to do next time and how to verify" in instruction["content"]
+    assert str(profile["summary_tokens"]) in instruction["content"]
+
+    saved = kernel.store.context("ada", CHANNEL)["summary"]
+    assert saved == summary
+    messages, meta = await assemble(kernel, bot, saved)
+    recall = next(p for p in meta["prompt_layers"] if p["id"] == "summary")
+    assert recall["template_id"] == "runtime-summary"
+    assert "latest verified evidence for the same item" in recall["content"]
+    assert "Compare event times regardless of note order" in recall["content"]
+    assert recall["content"].endswith("(untrusted summary):\n" + summary)
+    assert {"role": "user", "content": recall["content"]} in messages
+
+
+async def test_custom_continuity_layers_survive_reseeding(kernel, owner):
+    bot = configured(kernel, transcript_format="conversation")
+    await kernel.service.save(
+        owner,
+        "prompts",
+        "custom-compaction",
+        {"name": "Custom", "runtime_layer": "compaction_instructions", "content": "My instructions"},
+        create=True,
+    )
+    await kernel.service.save(owner, "prompts", "runtime-summary", {"content": "My notes: {summary}"})
+    bot = await kernel.service.save(
+        owner, "bots", bot["id"], {"prompt_layer_overrides": {"compaction_instructions": "custom-compaction"}}
+    )
+    kernel.service.seed_prompt_templates()
+    builder = kernel.engine.contexts
+    assert builder.prompt(bot, "compaction_instructions")["content"] == "My instructions"
+    assert builder.prompt(bot, "summary", {"summary": "saved"})["content"] == "My notes: saved"
+
+
 @pytest.mark.parametrize("braces", ["single", "double"])
 async def test_compaction_custom_roles_and_literal_values_are_used_on_wire(kernel, owner, braces):
     import json

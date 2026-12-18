@@ -215,6 +215,16 @@ installations only; updating an existing installation requires saving this promp
 through the dashboard/control API. Existing layer switches and overrides remain
 authoritative. This change does not require editing memories or resetting context.
 
+For [shared compaction and recall](PROMPTS.md#shared-compaction-and-recall),
+edit the saved `runtime-compaction-instructions`,
+`runtime-compaction-instructions-conversation` and `runtime-summary` records in
+**Prompt library**. The first two retain their format-specific instructions.
+Seeding fills missing records only for these three templates. Compare saved
+wording before editing, preserve owner customizations and use an idle window
+because configuration saves can cancel affected work. Verify the selected
+templates under **Bots → Prompts** and check **Trajectory** on subsequent turns.
+No context reset or forced compaction is needed.
+
 ## Dashboard workbench
 
 Configuration lists and entity dropdowns default to **name A–Z**, ignoring case:

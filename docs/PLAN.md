@@ -895,3 +895,13 @@ model-facing replies. Console summaries are bounded, preserve web URLs and
 existing escaping/redaction, and leave complete evidence accessible. Validate
 with isolated registry/console tests and the four-provider council; no paid
 model experiment or bot/provider configuration change is part of this task.
+
+## 2026-12-18 — Shared compaction and recall guidance
+
+The owner chose shared prompts over separate trial copies that could drift from
+future edits. Apply the same correction, handoff and reusable lesson guidance to
+both compaction formats, and resolve conflicting evidence at recall time when
+memory can be present. Keep the existing roles, placeholders and operator
+overrides. This decision covers any model and leaves reasoning effort, memory
+access and summary limits under their existing controls. See the
+[prompt contract](PROMPTS.md#shared-compaction-and-recall).
