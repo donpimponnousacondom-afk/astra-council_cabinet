@@ -9,10 +9,11 @@ directory, automatically mounted in Bash, with an ON/OFF switch and visible usag
 The canonical project root is **`/home/codexy/codex/astra-council_cabinet`**. Inspect actual Git state and continue the user's active task branch. **Never push directly to main.** Begin with [AGENTS.md](AGENTS.md) for standing instructions and [operations](docs/OPERATIONS.md) for runtime/storage procedures. The [design](docs/PLAN.md) and [dated verification evidence](docs/VERIFICATION.md) record product decisions and checks.
 
 Completed tasks are published as PRs to main. Technical review uses the
-project-local [T3 council](skills/council/SKILL.md): Opus 5.5, latest Sol 6.x,
-**Muse Wonder Full 1.0**, and Gemini 4 Neon through Antigravity, with scores and
-findings recorded by round in the PR description. [Haiku/Luna babysitting](skills/babysit-pr/SKILL.md) triages CI
-and comments; the parent owns T3's watch and the gated GitHub squash merge.
+project-local [T3 council](skills/council/SKILL.md) with Claude Opus 5.6,
+GPT-6.3 Astra and Gemini 4 Neon. The PR description records scores and findings
+by round. [PR babysitting](skills/babysit-pr/SKILL.md#project-configuration)
+assigns CI to Sonnet and review feedback to Sol. The parent owns T3's watch
+and the gated GitHub squash merge.
 These T3-specific skills remain in this repository for all provider agents and
 override globally discovered council skills; do not overwrite them from global copies.
 See the [PR workflow](docs/OPERATIONS.md#independent-pr-review-and-check-monitoring).

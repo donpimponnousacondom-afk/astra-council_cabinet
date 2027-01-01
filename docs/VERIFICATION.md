@@ -4462,3 +4462,13 @@ window recorded five updates and two deletions with no cancellations. The
 running process remained on its startup build. No live compaction, model call
 or memory rewrite was requested for verification. Model behavior with the
 shared wording remains unmeasured.
+
+## 2027-01-01 — Project council and PR triage
+
+T3's catalog listed all five configured models with the requested high-effort
+options. The triage targets were `codex` / `gpt-6.2-sol` for feedback and
+`claudeAgent` / `claude-sonnet-5-6` for CI. Both project skills passed
+frontmatter validation, and local links, heading anchors and whitespace checks
+passed. The council license and HTML and Markdown templates match the global
+source. Global file hashes were unchanged. No delegates or PR watch were
+started for this configuration check.

@@ -82,7 +82,7 @@ completed merge: poll its result and verify each PR's merge commit on main.
 
 ## Independent PR review and check monitoring
 
-Owner decision, 2026-11-08, amended 2026-11-24: the authoritative shared workflows
+Owner decision, 2026-11-08, amended 2027-01-01: the authoritative shared workflows
 are the project-local [council](../skills/council/SKILL.md) and [babysit-pr](../skills/babysit-pr/SKILL.md)
 skills. They adapt the corresponding t3dotgg/tstack skills for this repository.
 Do not install global copies: cross-provider council execution requires T3 Code.
@@ -92,18 +92,19 @@ the global directory, or use global fallback if the local skill cannot be read.
 Global updates are not project authorization; selected imports follow an
 owner-authorized project PR. Leave global files and discovery links unchanged.
 
-Technical reviewers are Claude Opus 5.5, latest confirmed GPT Sol 6.x (currently
-6.2), **Muse Wonder Full 1.0**, and Gemini 4 Neon through Antigravity, all at high
-reasoning effort. Neon uses `thought_level: high`. Resolve the live
-catalog and exact options; Wonder 1.0 is not Wonder Full 1.0. Each reviewer inspects
-the actual open PR at a pinned head independently. For implementation PRs the
-parent owns, record every round's scores, findings, fixes and evidence in the PR
-description. Other assignments follow the council skill's mode-specific record
-rules; review-only does not authorize PR writes. Research/design rounds can
-precede publication, but do not replace open-PR review of the final head.
+Use Claude Opus 5.6, GPT-6.3 Astra and Gemini 4 Neon at high effort. Verify
+the [pinned targets and options](../skills/council/SKILL.md#members-and-transport)
+in T3. Each reviewer independently inspects the open PR at the same head.
+Keep score targets and round limits out of the review brief. Follow the
+[round rules](../skills/council/SKILL.md#running-rounds) for early completion,
+split verdicts and the default five-round cap. For implementation PRs the parent
+owns, record scores, findings, fixes and evidence by round in the PR description.
+Review-only assignments end in chat. Research and design rounds cannot replace
+review of the published head.
 
-Haiku and Luna handle bounded CI/comment triage. The parent alone owns T3's
-persistent PR watch; delegated agents do not watch or poll. Follow tool-provided
+For [PR triage](../skills/babysit-pr/SKILL.md#project-configuration), Sonnet 5.6
+checks CI and GPT-6.2 Sol checks review feedback. The parent alone
+owns T3's persistent PR watch. Delegates never watch or poll. Follow tool-provided
 wake instructions. Keep one writer per branch, verify reports against the source,
 and repeat council delta review for each new head. Old checks and scores cannot
 certify new commits. No global reviewer skill or standalone polling script
@@ -160,7 +161,7 @@ another targeted pass when the fixes interact or leave material questions;
 repeated requests for useful external help are welcome. Keep the exchange active
 instead of relying on the owner to remember to request its next step.
 
-This supplements the mandatory four-provider open-PR reviews and current-head checks.
+This supplements the mandatory three-provider open-PR reviews and current-head checks.
 It does not substitute an external report for council review or create an
 automatic extra merge/deployment gate; an explicit owner request to wait for an
 audit remains binding. Record what was actually reviewed and what remains open.
@@ -467,7 +468,7 @@ npm run build --prefix web &&
 /home/codexy/.local/bin/hortator serve --host 127.0.0.1 --port 8000 --color
 ```
 
-When the feature is finished and locally verified, commit it on its task branch, push and open its PR targeting `main` **before** the final build/restart. Builds embed commit metadata, so a build produced before that commit correctly identifies the older commit plus uncommitted changes. Start the independent technical council and Haiku/Luna triage with the parent-owned T3 watch; local development deployment may proceed while they run. Publication and GitHub squash merging after council review and required checks have standing owner authorization. Complete and verify the merge rather than stopping at readiness.
+When the feature is finished and locally verified, commit it on its task branch, push and open its PR targeting `main` **before** the final build/restart. Builds embed commit metadata, so a build produced before that commit correctly identifies the older commit plus uncommitted changes. Start the independent technical council and [PR triage](#independent-pr-review-and-check-monitoring) with the parent-owned T3 watch. Local development deployment may proceed while they run. Publication and GitHub squash merging after council review and required checks have standing owner authorization. Complete and verify the merge.
 
 ## Running code identity
 

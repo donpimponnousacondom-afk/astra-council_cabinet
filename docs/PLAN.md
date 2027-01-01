@@ -905,3 +905,13 @@ memory can be present. Keep the existing roles, placeholders and operator
 overrides. This decision covers any model and leaves reasoning effort, memory
 access and summary limits under their existing controls. See the
 [prompt contract](PROMPTS.md#shared-compaction-and-recall).
+
+## 2027-01-01 — Project council refresh
+
+The owner adopted the shorter council workflow with Claude Opus 5.6, GPT-6.3
+Astra and Gemini 4 Neon at high effort. Keep a project-owned copy, blind review,
+early completion, the default five-round cap and the newest-round-first chat
+table. Every pushed PR revision still needs independent review. Keep the local
+babysitting workflow for its branch and merge rules. Use Claude Sonnet 5.6 for
+CI and GPT-6.2 Sol for review feedback, both at high effort.
+Bundle this update with the next substantive PR under the December 18 decision.
