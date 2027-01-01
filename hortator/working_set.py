@@ -546,12 +546,15 @@ def _share_batch_usage(message, body, seen):
             "usage": dict(usage),
         }:
             first = seen.setdefault(dumps(usage), result_id)
-            if first != result_id:
+            if first == result_id:
+                return
+            del body["usage"]
+            body["usage_from_result_id"] = first
+            shortened = dumps(body)
+            if len(shortened) < len(message["content"]):
                 # Page the complete stored JSON if this copy needs further shortening.
                 message["_original_result_content"] = message["content"]
-                del body["usage"]
-                body["usage_from_result_id"] = first
-                message["content"] = dumps(body)
+                message["content"] = shortened
 
 
 def bound_exchanges(extras, char_limit, *, available_readers=(), fits_context=None):

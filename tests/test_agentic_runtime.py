@@ -62,7 +62,7 @@ async def test_switching_task_plugins_never_stacks_or_renews_budgets(kernel, ord
     await settle(kernel)
     assert kernel.store.one("SELECT status FROM turns")["status"] == "silent"
     assert len(requests) == 4
-    initial = runtime_facts(requests[0])["task_start"]["next_round_if_successful"]
+    initial = runtime_facts(requests[0])["task_start"]["next_round_if_confirmed_and_work_continues"]
     assert (
         initial["workspace"]
         == initial["web_fetch"]

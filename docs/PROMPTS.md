@@ -270,8 +270,9 @@ Common generated-template fields: `{{BOT_NAME}}`, `{{BOT_ID}}`, `{{DISCORD_USER_
 
 On work rounds `{{RUNTIME_FACTS}}` includes `max_calls_per_round` and
 `calls_executed_if_over_limit` (zero). The optional `task_start` preview
-describes the [next budget](AGENTIC_TOOLS.md) for available starters. These
-fields stay in the shared fact object. A disabled layer or a custom template
+describes the [next budget](AGENTIC_TOOLS.md) if the engine confirms the
+start and tool work continues. These fields stay in the shared fact object.
+A disabled layer or a custom template
 that omits the object still controls what reaches the model.
 
 `{{MODEL}}` uses the same spelling and requested-model source as the Discord

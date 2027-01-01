@@ -4490,3 +4490,16 @@ first-start forecasts against the next request. With 10 rounds available,
 the tested settings of 20, 2 and 0 left 20, 9 and 9 rounds. Tests also covered
 switching starters, terminal requests and recovery from the original JSON.
 No live inference call tested whether models change their behavior.
+
+The first review found that an oversized document receipt can lose its
+start marker during paging. A background handoff can also close tool work.
+The revised preview requires runtime confirmation and continued tool access.
+The underlying start and budget rules are unchanged. Usage references now
+require an actual size saving. Workspace help names both read signatures.
+
+After the correction, 20 focused tests and 18 offline bot, context and
+protocol combinations passed. Eight synthetic cases near the inline limit
+kept tiny usage intact and shared larger entries. The reconstruction again
+used 38,681 characters and preserved all 12 error lists. We interrupted the
+earlier full local run to test the revised commit. That run does not count
+as a pass.

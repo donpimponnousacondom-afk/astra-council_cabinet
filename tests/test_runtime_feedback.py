@@ -260,7 +260,7 @@ async def test_task_preview_matches_actual_next_round_without_adding_budgets(
     await settle(kernel)
     before, after = map(runtime_facts, requests)
     assert before["rounds_remaining"] == 10 and before["max_calls_per_round"] == 4
-    preview = before["task_start"]["next_round_if_successful"]
+    preview = before["task_start"]["next_round_if_confirmed_and_work_continues"]
     assert set(preview) == {"document_site", "web_fetch"}
     assert preview["web_fetch"] == {"operations": ["start"], "rounds_remaining": 12, "calls_per_round": 6}
     assert preview["document_site"]["operations"] == ["create", "start", "edit"]

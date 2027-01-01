@@ -357,9 +357,10 @@ class ContextBuilder:
                 options = task_start_outcomes(bot, tool_names, values["rounds_remaining"])
                 if options:
                     facts["task_start"] = {
-                        "rule": "Use the current limits now. Only the first successful listed operation "
-                        "this turn sets the next budget. Start only for needed work. Budgets never stack.",
-                        "next_round_if_successful": options,
+                        "rule": "Use current limits now. Start only for needed work. The first start "
+                        "confirmed by task_budget counts once per turn. If tool work continues, "
+                        "use the latest runtime facts for actual limits.",
+                        "next_round_if_confirmed_and_work_continues": options,
                     }
         for key in ("background_completion", "background_handoff"):
             if key in facts:
