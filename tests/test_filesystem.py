@@ -67,6 +67,20 @@ async def test_discovery_single_directory_schema_and_complete_errors(kernel):
     assert not validator.is_valid({"operation": "run", "command": "pwd", "task": "invented"})
 
 
+async def test_file_read_help_separates_file_bytes_from_saved_reply_characters(kernel):
+    context = grant(kernel, "filesystem", "workspace")
+    for name in ("filesystem", "workspace"):
+        fields = kernel.registry.spec_for(name, context).parameters["properties"]
+        assert "read only" in fields["limit_bytes"]["description"]
+        assert "read_result only" in fields["length"]["description"]
+        assert "limit_bytes" in fields["length"]["description"]
+        assert "default" not in fields["length"] and "default" not in fields["limit_bytes"]
+    bad = await call(kernel, context, "read", path="test.txt", length=18000)
+    assert bad["executed"] is False and bad["errors"][0]["path"] == "$.length"
+    assert "read(path,offset,limit_bytes)" in bad["usage"]["description"]
+    assert "read_result(result_id,offset,length)" in bad["usage"]["description"]
+
+
 @pytest.mark.parametrize("private_tasks", [False, True])
 async def test_shell_help_and_invalid_read_identify_operation_fields_without_starting_job(
     kernel, private_tasks
@@ -76,6 +90,8 @@ async def test_shell_help_and_invalid_read_identify_operation_fields_without_sta
     help_result = await kernel.registry.call("shell", {}, context, "help")
     assert spec["description"].startswith(help_result["usage"]["description"])
     assert "read(job_id,stream,offset,limit)" in spec["description"]
+    assert "next_offset" in spec["description"] and "saved JSON reply" in spec["description"]
+    assert "read with job_id" in spec["parameters"]["properties"]["result_id"]["description"]
     assert "response cycle" in spec["description"]
     assert "Original imported files are protected" in spec["description"]
     args = {"operation": "read", "job_id": "job_" + "a" * 32, "length": 4000}

@@ -534,6 +534,29 @@ def page_search_http(message):
     return changed
 
 
+def _share_batch_usage(message, body, seen):
+    """Keep one exact usage (including the example) per rejected assistant batch."""
+    if len(message["content"]) > INLINE_RESULT_CHARS:
+        return
+    match body:
+        case {
+            "executed": False,
+            "errors": [{"rule": "batch"}, *_],
+            "result_id": str(result_id),
+            "usage": dict(usage),
+        }:
+            first = seen.setdefault(dumps(usage), result_id)
+            if first == result_id:
+                return
+            del body["usage"]
+            body["usage_from_result_id"] = first
+            shortened = dumps(body)
+            if len(shortened) < len(message["content"]):
+                # Page the complete stored JSON if this copy needs further shortening.
+                message["_original_result_content"] = message["content"]
+                message["content"] = shortened
+
+
 def bound_exchanges(extras, char_limit, *, available_readers=(), fits_context=None):
     """Return new messages: no mutation of previously assembled request evidence.
 
@@ -554,9 +577,12 @@ def bound_exchanges(extras, char_limit, *, available_readers=(), fits_context=No
             tool_name=call_names.get(message.get("tool_call_id")),
         )
 
-    # A previous round may have offered a reader that is no longer advertised
-    # (revoked grant or exhausted tool rounds). Refresh even when already small.
+    # Share usage only within one assistant response. Refresh previous readers
+    # even when already small (revoked grant or exhausted tool rounds).
+    batch_usage = {}
     for message in active:
+        if message.get("role") == "assistant":
+            batch_usage.clear()
         if message.get("role") == "tool":
             try:
                 body = json.loads(message.get("content", ""))
@@ -574,6 +600,8 @@ def bound_exchanges(extras, char_limit, *, available_readers=(), fits_context=No
                         "Only the text in range was provided; do not claim a complete read."
                     )
                     message["content"] = dumps(body)
+            elif isinstance(body, dict) and "usage" in body:
+                _share_batch_usage(message, body, batch_usage)
 
     def size(messages):
         return len(dumps(prompt_exchanges(messages)))

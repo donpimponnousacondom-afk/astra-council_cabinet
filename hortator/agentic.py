@@ -9,8 +9,10 @@ from .models import ControlError
 SHELL_JOB_GUIDANCE = (
     "Job IDs and saved-result IDs work only for this bot, channel and response cycle; "
     "do not reuse them in a later cycle. Saved files outlive jobs when persistent storage is enabled. "
-    "read(job_id,stream,offset,limit) uses byte offsets and a limit of 1–8000 bytes; "
-    "read_result(result_id,offset,length) uses Unicode character offsets and a length of 1–18000. "
+    "For more stdout or stderr, use read(job_id,stream,offset,limit) with that stream's next_offset "
+    "in bytes and a limit of 1–8000 bytes. Follow next_offset until null. "
+    "read_result(result_id,offset,length) pages only the saved JSON reply, including any previews. "
+    "It cannot retrieve additional log output. Use Unicode character offsets and a length of 1–18000. "
     "Do not pass length to read or limit to read_result. "
 )
 
@@ -105,7 +107,7 @@ SHELL_FIELDS = {
         "type": "string",
         "minLength": 1,
         "maxLength": 100,
-        "description": "read_result only: a returned saved-reply ID from this response cycle.",
+        "description": "read_result only: a saved JSON reply ID. To continue a command's output use read with job_id.",
     },
     "length": {
         "type": "integer",

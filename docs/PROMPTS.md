@@ -268,6 +268,13 @@ Common generated-template fields: `{{BOT_NAME}}`, `{{BOT_ID}}`, `{{DISCORD_USER_
 - Runtime tail: `{{RUNTIME_FACTS}}` for the complete fact object; or individual `{{MODEL}}`, `{{NOW}}`, `{{CHANNEL_ID}}`, `{{ROUND}}`, `{{ROUNDS_REMAINING}}`, `{{CONTEXT_TOKENS}}`, `{{CONTEXT_WINDOW}}`, `{{SECONDS_SINCE_LAST_MESSAGE}}`. Existing `{{DYNAMIC_PROMPT}}` is the rendered per-bot tail.
 - Slash guidance: `{{INVOCATION}}` is safe invocation metadata, never the interaction token.
 
+On work rounds `{{RUNTIME_FACTS}}` includes `max_calls_per_round` and
+`calls_executed_if_over_limit` (zero). The optional `task_start` preview
+describes the [next budget](AGENTIC_TOOLS.md) if the engine confirms the
+start and tool work continues. These fields stay in the shared fact object.
+A disabled layer or a custom template
+that omits the object still controls what reaches the model.
+
 `{{MODEL}}` uses the same spelling and requested-model source as the Discord
 footer. It is available in the per-bot dynamic tail and the `runtime_facts` /
 `dynamic_prompt` templates. Previously unknown `{model}` / `{MODEL}` remain literal; use `{{MODEL}}`. Runtime facts

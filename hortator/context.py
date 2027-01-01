@@ -11,7 +11,7 @@ import tiktoken
 
 from .concurrency import error_text
 from .compaction_progress import CompactionProgress, digest, prefix_hashes
-from .models import ControlError, OWNER_ID
+from .models import Bot, ControlError, OWNER_ID
 from .memory_budget import budget_for
 from .memory_prompt import MemoryPrompt
 from .store import dumps
@@ -36,6 +36,31 @@ from .audio_input import (
     select_audio,
     with_audio,
 )
+
+
+def task_start_outcomes(bot, tool_names, rounds_remaining):
+    """Preview the engine's first-start rule using only this round's offered tools."""
+    outcomes = {}
+    for tool, operations in (
+        ("document_site", ["create", "start", "edit"]),
+        ("workspace", ["start"]),
+        ("web_fetch", ["start"]),
+    ):
+        if tool not in tool_names:
+            continue
+        prefix = "document_task" if tool == "document_site" else "work_task"
+        rounds_key = f"{prefix}_rounds"
+        calls_key = f"{prefix}_calls_per_round"
+        rounds = bot.get(rounds_key, Bot.model_fields[rounds_key].default)
+        calls = (
+            bot.get(calls_key, Bot.model_fields[calls_key].default) if rounds else bot["max_calls_per_round"]
+        )
+        outcomes[tool] = {
+            "operations": operations,
+            "rounds_remaining": max(rounds_remaining - 1, rounds),
+            "calls_per_round": calls,
+        }
+    return outcomes
 
 
 class ContextBuilder:
@@ -274,7 +299,7 @@ class ContextBuilder:
             layers.extend(self.global_memory.prompt_layers(bot))
         return [item for item in layers if item and item["content"].strip()]
 
-    def dynamic_layers(self, bot, profile, channel_id, round_index, estimated):
+    def dynamic_layers(self, bot, profile, channel_id, round_index, estimated, *, tool_names=frozenset()):
         state = self.store.runtime(bot["id"])
         timezone = self.store.get("settings", "global")["timezone"]
         values = {
@@ -324,6 +349,19 @@ class ContextBuilder:
             values["attachment_state"] = bot["attachment_state"]
         custom = render(bot["dynamic_prompt"], {**values, "MODEL": profile["model"]})
         facts = {**values, "model": profile["model"]}
+        # A terminal-only or tool-free request has no work batch to plan.
+        if values["rounds_remaining"] and tool_names - {"council_silence", "end_cycle"}:
+            facts["max_calls_per_round"] = bot["max_calls_per_round"]
+            facts["calls_executed_if_over_limit"] = 0
+            if "active_task_budget" not in bot:
+                options = task_start_outcomes(bot, tool_names, values["rounds_remaining"])
+                if options:
+                    facts["task_start"] = {
+                        "rule": "Use current limits now. Start only for needed work. The first start "
+                        "confirmed by task_budget counts once per turn. If tool work continues, "
+                        "use the latest runtime facts for actual limits.",
+                        "next_round_if_confirmed_and_work_continues": options,
+                    }
         for key in ("background_completion", "background_handoff"):
             if key in facts:
                 facts[key] = {
@@ -531,7 +569,8 @@ class ContextBuilder:
                 append(item)
         layers.extend(memory_deltas + budgets)
         estimated = await self.estimate_async(messages, tools or [])
-        dynamic = self.dynamic_layers(bot, profile, channel_id, round_index, estimated)
+        tool_names = {name for tool in tools or () if (name := tool.get("function", {}).get("name"))}
+        dynamic = self.dynamic_layers(bot, profile, channel_id, round_index, estimated, tool_names=tool_names)
         # The changing tail follows tool exchanges, regardless of static roles.
         for index, item in enumerate(dynamic):
             if index == 0:
@@ -559,11 +598,7 @@ class ContextBuilder:
             )
         # Keep the tested convention as a separate final message. Do not merge it
         # into the changing tail or alter any earlier cacheable prompt prefix.
-        guidance = (
-            self.prompt(bot, "shell_call_guidance")
-            if any(tool.get("function", {}).get("name") == "shell" for tool in tools or [])
-            else None
-        )
+        guidance = self.prompt(bot, "shell_call_guidance") if "shell" in tool_names else None
         if guidance:
             layers.append(guidance)
             messages.append({"role": guidance["role"], "content": guidance["content"]})

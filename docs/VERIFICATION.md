@@ -4462,3 +4462,44 @@ window recorded five updates and two deletions with no cancellations. The
 running process remained on its startup build. No live compaction, model call
 or memory rewrite was requested for verification. Model behavior with the
 shared wording remains unmeasured.
+
+## 2027-01-01 — Project council and PR triage
+
+T3's catalog listed all five configured models with the requested high-effort
+options. The triage targets were `codex` / `gpt-6.2-sol` for feedback and
+`claudeAgent` / `claude-sonnet-5-6` for CI. Both project skills passed
+frontmatter validation, and local links, heading anchors and whitespace checks
+passed. The council license and HTML and Markdown templates match the global
+source. Global file hashes were unchanged. No delegates or PR watch were
+started for this configuration check.
+
+## 2027-01-01 — Shared tool batch and budget feedback
+
+An offline reconstruction paired three earlier exchanges from sanitized
+request snapshots with 12 complete stored filesystem rejections. Both projections
+used the same input and a 120,000-character limit. The earlier code used
+119,429 characters, dropped all three older exchanges and paged one report.
+The new projection used 38,681, kept all three exchanges and all 12 error
+lists, and showed one usage object plus 11 references. The live historical
+request used 119,838 characters. Sanitized snapshots omit private continuation
+text, so the reconstruction is approximate.
+
+An isolated source copy passed Ruff and 322 focused tests. Mocked requests
+verified per-round caps, distinct read/write examples, intact evidence and
+first-start forecasts against the next request. With 10 rounds available,
+the tested settings of 20, 2 and 0 left 20, 9 and 9 rounds. Tests also covered
+switching starters, terminal requests and recovery from the original JSON.
+No live inference call tested whether models change their behavior.
+
+The first review found that an oversized document receipt can lose its
+start marker during paging. A background handoff can also close tool work.
+The revised preview requires runtime confirmation and continued tool access.
+The underlying start and budget rules are unchanged. Usage references now
+require an actual size saving. Workspace help names both read signatures.
+
+After the correction, 20 focused tests and 18 offline bot, context and
+protocol combinations passed. Eight synthetic cases near the inline limit
+kept tiny usage intact and shared larger entries. The reconstruction again
+used 38,681 characters and preserved all 12 error lists. We interrupted the
+earlier full local run to test the revised commit. That run does not count
+as a pass.

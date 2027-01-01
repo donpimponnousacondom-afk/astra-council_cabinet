@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: Triage this project's PR checks and feedback with Haiku and Luna, using one T3-owned watch. Complements the Opus/Sol/Wonder Full/Neon technical council.
+description: Triage this project's PR checks and feedback with Sonnet and Sol, using one parent-owned T3 watch.
 ---
 
 # Project PR babysitting
@@ -12,22 +12,20 @@ automatic rebase advice do not apply. Never reset, rebase, force-push or merge
 local task branches to resolve base changes. Follow the repository's linear
 history rules and report an actual branch-transition blocker.
 
-## Assignments
+## Project configuration
 
-Use these T3 targets for triage. The [council roster](../council/SKILL.md#members-and-transport)
-tracks Sol upgrades independently. Check each provider, model ID and high-effort
-option in the live catalog, then pass the listed effort explicitly in
-`delegate_task` under `target.options`.
+Verify the pinned targets below with `orchestrator_capabilities`. Pass the listed option in
+`delegate_task` under `target.options` and retain the caller's service tier.
 
-- **Claude Haiku**, currently `claudeAgent` / `claude-haiku-5-5`, `effort: high`.
-- **GPT Luna**, currently `codex` / `gpt-6-luna`, `reasoningEffort: high`.
+| Assignment | Member | Provider | Current model ID | High effort |
+| --- | --- | --- | --- | --- |
+| CI checks and failure logs | Claude Sonnet 5.6 | `claudeAgent` | `claude-sonnet-5-6` | `effort: high` |
+| Review threads and actionable feedback | GPT-6.2 Sol | `codex` | `gpt-6.2-sol` | `reasoningEffort: high` |
 
-Report unavailable selections; do not silently substitute. These agents check
-current-head CI results, logs, review threads and actionable feedback. They are
-not substitutes for the [technical council](../council/SKILL.md). Assign distinct
-triage scopes to avoid duplicate work; both return measured evidence and pending
-state. The parent owns edits unless it explicitly assigns a fix to one writer.
-Retain the caller's configured service tier rather than forcing a different tier.
+Report unavailable selections without substituting another model. Both delegates
+return evidence and pending items for the current PR head. Their triage is
+separate from the [technical council](../council/SKILL.md#members-and-transport).
+The parent owns edits unless it explicitly assigns a fix to one writer.
 
 ## One watch, owned by the parent
 
@@ -37,7 +35,7 @@ Resolve already-known issues before waiting. When checks or reviews remain pendi
 the **parent** calls `watch_pull_request` and ends its turn. Follow T3's wake and
 rewatch instructions. A wake is new evidence, not permission to bypass merge gates.
 
-Delegated Haiku/Luna tasks take a bounded snapshot, investigate actionable failures
+Delegated Sonnet/Sol tasks take a bounded snapshot, investigate actionable failures
 and return. They **never watch or poll PRs**, run `gh --watch`, use `pr-wait`, start
 sleep loops or create recurring tasks. Do not claim a finished child is monitoring.
 New evidence needing another triage pass gets a fresh `delegate_task` with the

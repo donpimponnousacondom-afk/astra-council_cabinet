@@ -35,6 +35,9 @@ from 1 to 8,000. `shell.read_result(result_id, offset, length)` counts **Unicode
 characters** and accepts `length` from 1 to 18,000. These are separate operations:
 passing `length` to `read` is rejected. Both shell descriptions, including the
 Simple filesystem variant, expose these signatures and scope before execution.
+To continue a command's stdout or stderr preview, use the job ID and that
+stream's `next_offset` with `read`. The saved JSON includes the previews.
+Paging it with `read_result` cannot retrieve more bytes from the job log.
 
 An explicit `task` selects persistent storage (`storage: "workspace"`). It requires the current workspace grant and a previously started task in this bot/channel. A missing task fails; it never silently falls back or creates a workspace. Subsequent run/status/read/cancel and saved-result reads for that job retain the workspace dependency. Disposable job access needs only shell. Pre-existing jobs and evidence pages retain their original workspace requirement, including pages read through another tool. Evidence schema grant version 0 preserves that historical implicit dependency; version 1 records explicit dependencies and propagates them through pages. No stored transcript or operator prompt is rewritten.
 

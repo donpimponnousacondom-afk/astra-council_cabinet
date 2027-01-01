@@ -144,6 +144,38 @@ def test_overall_context_guard_can_shorten_a_page_without_omitting_it():
     assert result["text"] and result["next"]["offset"] == len(result["text"])
 
 
+def test_batch_usage_is_scoped_to_one_response_and_paging_uses_the_original_json():
+    def batch(prefix):
+        messages = [{"role": "assistant", "tool_calls": [tool("memory", {}, str(i)) for i in range(2)]}]
+        for i in range(2):
+            body = {
+                "executed": False,
+                "errors": [{"rule": "batch", "message": "rejected"}],
+                "usage": {"tool": "memory", "description": "abc" * 1000},
+                "result_id": f"{prefix}-{i}",
+                "error": "extra" * (1300 * i),
+            }
+            messages.append({"role": "tool", "tool_call_id": str(i), "content": dumps(body)})
+        return messages
+
+    extras = batch("first") + batch("second")
+    original = copy.deepcopy(extras)
+    active, _ = bound_exchanges(extras, 30000)
+    assert extras == original
+    for index, prefix in [(2, "first"), (5, "second")]:
+        assert json.loads(active[index]["content"])["usage_from_result_id"] == f"{prefix}-0"
+        assert "usage" in json.loads(active[index - 1]["content"])
+    assert "_original_result_content" not in dumps(prompt_exchanges(active))
+
+    bounded, _ = bound_exchanges(active[3:], 7500, available_readers=("memory",))
+    page = json.loads(bounded[-1]["content"])
+    source = json.loads(original[-1]["content"])
+    assert source.pop("result_id") == page["source_result_id"]
+    assert dumps(source).startswith(page["text"])
+    assert page["total_chars"] == len(dumps(source))
+    assert page["next"]["offset"] == len(page["text"])
+
+
 def test_legacy_token_setting_is_accepted_but_does_not_control_character_pages():
     bot = Bot.model_validate(
         {"id": "test", "name": "Test", "model_profile_id": "balanced", "tool_working_set_tokens": 512}
