@@ -915,3 +915,14 @@ table. Every pushed PR revision still needs independent review. Keep the local
 babysitting workflow for its branch and merge rules. Use Claude Sonnet 5.6 for
 CI and GPT-6.2 Sol for review feedback, both at high effort.
 Bundle this update with the next substantive PR under the December 18 decision.
+
+## 2027-01-01 — Tool batch planning and recovery
+
+The owner asked for shared changes after an oversized batch displaced earlier
+work. Show the current call limit and preview what a first successful task
+start would do. Keep the existing budget rules, including the single extension.
+Distinguish file bytes, command output streams and saved JSON in tool help.
+Share identical usage within one rejected batch in subsequent model requests.
+Preserve individual errors, result IDs, original evidence and earlier requests.
+These changes apply across bots and providers with their existing grants and
+prompt settings. No model-specific prompt or new switch is needed.

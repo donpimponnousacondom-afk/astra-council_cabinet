@@ -37,6 +37,12 @@ def responses(body):
     return [json.loads(message["content"]) for message in body["messages"] if message["role"] == "tool"]
 
 
+def runtime_facts(body):
+    marker = "Runtime facts (trusted): "
+    content = next(m["content"] for m in body["messages"] if marker in (m.get("content") or ""))
+    return json.JSONDecoder().raw_decode(content.split(marker, 1)[1])[0]
+
+
 def ready(kernel, **changes):
     bot = configured(kernel, **changes)
     ingest(kernel)

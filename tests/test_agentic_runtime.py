@@ -11,7 +11,7 @@ from hortator.store import dumps
 from hortator.working_set import bound_exchanges, prompt_exchanges
 from support.provider import install_client
 from support.runtime import settle
-from support.runtime_feedback import ready, reply, responses, tool, enable_documents
+from support.runtime_feedback import ready, reply, responses, runtime_facts, tool, enable_documents
 from support.agentic_runtime import grant
 
 
@@ -62,6 +62,17 @@ async def test_switching_task_plugins_never_stacks_or_renews_budgets(kernel, ord
     await settle(kernel)
     assert kernel.store.one("SELECT status FROM turns")["status"] == "silent"
     assert len(requests) == 4
+    initial = runtime_facts(requests[0])["task_start"]["next_round_if_successful"]
+    assert (
+        initial["workspace"]
+        == initial["web_fetch"]
+        == {
+            "operations": ["start"],
+            "rounds_remaining": 2,
+            "calls_per_round": 2,
+        }
+    )
+    assert all("task_start" not in runtime_facts(r) for r in requests[1:])
     assert [b["rounds_remaining"] for b in budgets] == [2, 1, 0]
     assert budgets[0]["seconds_remaining"] >= budgets[-1]["seconds_remaining"]
     assert len(kernel.store.rows("SELECT * FROM events WHERE kind='tool.task_started'")) == 1

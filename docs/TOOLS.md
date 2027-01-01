@@ -97,6 +97,15 @@ the contents of results that older code already discarded.
 
 ## Complete validation feedback
 
+Each rejection retains its own full validation report and result ID in stored
+evidence. When a whole batch is refused, future model requests include one
+copy of each distinct inline `usage` object per assistant response. Matching
+reports point to the first result via `usage_from_result_id`, keeping their
+own call IDs, execution status and errors. Different examples remain separate.
+Ordinary validation and discovery replies are unchanged. The usual
+[working-set limits](AGENTIC_TOOLS.md) can still page a report or omit a
+completed exchange. Read saved JSON using the original result ID when needed.
+
 For parseable JSON, validation collects all detectable schema errors: missing required fields, wrong types, unknown fields, bounds and conditional operation requirements. The response contains all error paths/rules/messages and full usage with an example for the requested valid operation. Named JSON fields have **no positional order**. Strings are not silently converted into numbers, and a malformed call never partially invokes the handler.
 
 Type errors also carry `expected_types`, an array copied from the schema's type

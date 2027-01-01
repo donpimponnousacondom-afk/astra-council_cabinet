@@ -71,6 +71,16 @@ For long reading, call `web_fetch` with `{"operation":"start"}`, then `{"url":"h
 
 The existing `document_task_*` defaults and successful document-start behavior are retained. Only the **first successful task start** of any of these packs can extend a turn. Repeated starts, changing task IDs, starting shell jobs or switching between document/workspace/web tools cannot stack rounds or reset the clock. Zero additional rounds on that first start also prevents another pack from opening a later extension. Normal final-response opportunities, cancellation, provider concurrency, hourly activation and measured daily-cost checks remain in force. Exhausting the time deadline stops work and retains previously saved files; it does not promise a late Discord send.
 
+Before the first successful task start, the runtime facts preview the **next**
+round for each available starter. These are `document_site` create/start/edit,
+`workspace` start and `web_fetch` start. The current call limit still applies to
+the whole initiating batch. The next remaining round count is the greater of
+the ordinary remainder after consuming this round and the configured task
+rounds. For example, with 10 rounds left and a 20-round task, a successful
+start leaves 20. A positive task setting also selects its own call cap even
+when the ordinary remainder is larger. Zero keeps the current cap. After the
+first start, the live `task_budget` replaces the preview.
+
 Tool-result pages use character counts, independent of the generation model's
 tokenizer. The inline ceiling is **30,000 serialized Unicode characters per
 result**. Larger replies are saved completely before returning a readable preview

@@ -134,8 +134,10 @@ extend the configured tool budget.
 | `read_result` | `result_id` | `offset`, `length` |
 
 Paths are relative to `/workspace`. `list` lists directory contents and returns
-explicit `next` arguments when another page exists. File offsets count bytes;
-saved-result offsets count characters. Writes create parents and require explicit
+explicit `next` arguments when another page exists. For file bytes, use `read`
+with `limit_bytes` and resume at `next_offset`. For a saved JSON reply, use
+`read_result` with `length` and follow `next.offset` in Unicode characters.
+Writes create parents and require explicit
 overwrite of an existing file. Edits require an unambiguous text match unless
 `replace_all` is true. Move destinations require existing parent directories;
 only files can overwrite files. Nonempty directory deletion requires

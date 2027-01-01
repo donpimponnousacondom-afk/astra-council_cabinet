@@ -4472,3 +4472,21 @@ frontmatter validation, and local links, heading anchors and whitespace checks
 passed. The council license and HTML and Markdown templates match the global
 source. Global file hashes were unchanged. No delegates or PR watch were
 started for this configuration check.
+
+## 2027-01-01 — Shared tool batch and budget feedback
+
+An offline reconstruction paired three earlier exchanges from sanitized
+request snapshots with 12 complete stored filesystem rejections. Both projections
+used the same input and a 120,000-character limit. The earlier code used
+119,429 characters, dropped all three older exchanges and paged one report.
+The new projection used 38,681, kept all three exchanges and all 12 error
+lists, and showed one usage object plus 11 references. The live historical
+request used 119,838 characters. Sanitized snapshots omit private continuation
+text, so the reconstruction is approximate.
+
+An isolated source copy passed Ruff and 322 focused tests. Mocked requests
+verified per-round caps, distinct read/write examples, intact evidence and
+first-start forecasts against the next request. With 10 rounds available,
+the tested settings of 20, 2 and 0 left 20, 9 and 9 rounds. Tests also covered
+switching starters, terminal requests and recovery from the original JSON.
+No live inference call tested whether models change their behavior.

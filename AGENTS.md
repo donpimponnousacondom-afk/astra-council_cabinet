@@ -92,6 +92,12 @@
   the shared [compaction and recall guidance](docs/PROMPTS.md#shared-compaction-and-recall)
   across providers. Unrelated prompt tuning remains frozen.
 
+- Owner decision, 2027-01-01: share the active batch cap, conditional first-start
+  budget preview, file and shell paging guidance and rejected-batch usage
+  sharing across bots and providers. Preserve actual limits, extension rules,
+  prompt controls and full per-call evidence. See [task budgets](docs/AGENTIC_TOOLS.md).
+  Unrelated prompt tuning remains frozen.
+
 ## Read before continuing
 
 Read `README.md` and `docs/OPERATIONS.md`. Consult `docs/PLAN.md` for the researched design, `docs/VERIFICATION.md` for actual test evidence, and `docs/API.md` / `docs/PLUGINS.md` for the control and extension contracts. Continue the existing implementation; do not replace it with a new scaffold or assume this is still a planning exercise.
